@@ -195,6 +195,19 @@ body {
 /* -------------------------------------------------------------------------- */
 
 /** Printed text always takes exactly one ruled line per line of text; handwriting is free. */
-.on-lines :is(p, li, h3, dd):not(.font-hand, .off-lines) {
+.on-lines :is(p, li, h3, dd):not(.font-hand, .off-lines, .off-lines *) {
+  line-height: var(--line);
+}
+
+/** Ruled lines inside a text box, so writing a post looks like writing in the notebook. */
+.ruled-field {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--line) - 1px),
+    var(--color-rule) calc(var(--line) - 1px),
+    var(--color-rule) var(--line)
+  );
+  background-attachment: local;
   line-height: var(--line);
 }
