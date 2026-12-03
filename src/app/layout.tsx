@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Geist } from "next/font/google";
 import { Clipboard } from "@/components/Clipboard";
+import { Toasts } from "@/components/Toasts";
 import { OWNER } from "@/lib/site";
 import "./globals.css";
 
@@ -34,6 +35,7 @@ export default function RootLayout({
     <html lang="en" className={`${geist.variable} ${caveat.variable}`}>
       <body className="overflow-hidden font-sans">
         <Clipboard>{children}</Clipboard>
+        <Toasts />
       </body>
     </html>
   );

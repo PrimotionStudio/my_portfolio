@@ -1,4 +1,4 @@
-/** Printed text blocks that should start on a ruled line; handwriting and pills are exempt. */
+/** Printed text blocks that should start on a ruled line; handwriting, pills and forms (`.off-lines`) are exempt. */
 const TEXT_SELECTOR = ":is(p, li, h3, dd):not(.font-hand, .off-lines)";
 
 /**
@@ -12,7 +12,8 @@ export function snapToLines(main: HTMLElement) {
 
   // Only innermost blocks, so a <li> holding a <p> isn't padded twice.
   const blocks = [...main.querySelectorAll<HTMLElement>(TEXT_SELECTOR)].filter(
-    (el) => !el.querySelector(TEXT_SELECTOR) && !el.closest(".font-hand"),
+    (el) =>
+      !el.querySelector(TEXT_SELECTOR) && !el.closest(".font-hand, .off-lines"),
   );
   for (const el of blocks) el.style.paddingTop = "";
 
