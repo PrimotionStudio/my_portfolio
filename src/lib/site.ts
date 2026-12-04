@@ -39,7 +39,7 @@ export const PAGE_UPDATED = {
 } as const;
 
 export const SUMMARY = [
-  "I've been building software since 2019, back when The Primotion Studio was just me and a laptop. Since then I've made websites and full systems for universities, schools, businesses and non-profits. Some are simple sites. Others handle admissions, payments, classes and a busy admin team every day.",
+  "I've been building websites since 2019, back when The Primotion Studio was just me and a laptop. Since then I've built websites and portal for universities, colleges, schools, businesses and non-profits. Some are simple sites. Others handle staff management tool, payments, classes and a busy userbase every day.",
   "I also like owning the boring bits underneath. I set up and look after servers, and I've built private email and private video meeting setups for organisations that were tired of paying per person, every month, for tools they didn't control.",
   "Right now I lead the software team at Kotlead Limited, where we build apps for clients, offline desktop apps and some AI tools. Before that I was CTO at Z1 Technologies. The email server I set up there paid for itself fast: it saved the company more than seven months of what they used to spend on email.",
 ] as const;
@@ -47,7 +47,7 @@ export const SUMMARY = [
 export const PRINCIPLES = [
   {
     title: "Fewer clicks",
-    body: "If something can be done in one step, it shouldn't take three. I cut buttons, pages and forms until only the useful ones are left.",
+    body: "If something can be done in one step, it should NOT take three. I reduce unnecessary complexities behind my apps until only the useful ones are left.",
   },
   {
     title: "No guessing",
@@ -67,17 +67,17 @@ export const SERVICES = [
   {
     key: "web",
     title: "Websites and web apps",
-    body: "Quick, clean websites, and full web apps with portals, dashboards and online payments. Your team can run them without calling me every week.",
+    body: "Quick, clean websites, and full web apps with portals, dashboards and online payments. Your team can run themselves without me getting involved. I also offer support to my clients.",
   },
   {
     key: "systems",
     title: "Systems for your business or school",
-    body: "Software shaped around how you already work. Think admissions, student portals, online classes, records, billing, staff tools and reports.",
+    body: "Software shaped around how you already work. Think portals, HR systems, online classes, records, billing, staff tools and reports.",
   },
   {
     key: "email",
     title: "Your own email server",
-    body: "Proper email on your own domain, running on your own server. No per-user monthly bill, and you're in charge of every inbox.",
+    body: "Proper email on your own domain, running on your own server guaranteed to NEVER go to SPAM. No per-user monthly bill, and you're in charge of every inbox.",
   },
   {
     key: "video",
@@ -90,22 +90,22 @@ export const ABOUT_ME = [
   {
     key: "chess",
     title: "Chess",
-    body: "I'll play a game anytime. Thinking a few moves ahead is also how I plan software.",
+    body: "I'll play a game anytime.",
   },
   {
     key: "cod",
-    title: "Call of Duty",
-    body: "When I need to switch my brain off, you'll find me in a Call of Duty lobby.",
+    title: "Call of Duty/Apex Legends",
+    body: 'When I need to switch my brain off, you\'ll find me in either lobby. Yes, as "The Primotion Studio".',
   },
   {
     key: "swim",
     title: "Swimming",
-    body: "Best reset there is. Nothing clears my head like water.",
+    body: "Sorry not sorry, I'm a Rivers man.",
   },
   {
     key: "terminal",
     title: "Terminals and servers",
-    body: "I love messing around in a terminal. I've broken plenty of my own servers and fixed them again, and honestly that's taught me more than any course.",
+    body: "I love tinkering with Linux terminal. I've broken plenty of my own servers and fixed them again, and honestly that's taught me more than any course could. I recommend it for anyone looking to get into this field.",
   },
   {
     key: "linux",
@@ -195,12 +195,12 @@ export const PROJECTS = [
 
 /** Kinds of private work, described without naming any client. */
 export const PRIVATE_WORK = [
-  "University admission and payment portals",
-  "Online exam (CBT) systems",
-  "Transcript and certificate request systems",
-  "Learning platforms with live online classes, for several schools at once",
+  "University portals",
+  "Online CBT systems with AI invigilator",
+  "Transcript and certification systems",
+  "Learning platforms with live video classes, for several schools at once",
   "Private company email and meeting setups",
-  "Offline desktop apps and AI tools",
+  "Desktop, mobile, web apps with AI tools",
 ] as const;
 
 /* -------------------------------------------------------------------------- */

@@ -77,8 +77,8 @@ export default function Page() {
           <p>
             My name&apos;s {OWNER.legalName}, but most people call me{" "}
             <strong className="font-bold">{OWNER.nickname}</strong>. Martins is
-            fine too, though I&apos;d love it if you went with Prime, Prime
-            Okanlawon or Mr. Okanlawon.
+            fine too, though I&apos;d love it if you went with Prime or Mr.
+            Okanlawon 😁.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href="/contact" className={buttonClass("primary")}>

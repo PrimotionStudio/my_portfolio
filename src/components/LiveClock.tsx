@@ -40,7 +40,7 @@ export function LiveClock() {
   return (
     <div
       aria-live="off"
-      className="flex flex-wrap justify-around gap-x-4 border-t-2 border-foreground pt-4 text-right tabular-nums lg:flex-col lg:justify-end"
+      className="flex flex-wrap justify-around gap-x-4 border-t-2 border-foreground py-3 text-right lg:pt-4 lg:pb-0 tabular-nums lg:flex-col lg:justify-end"
     >
       <p>{now ? DATE_FORMAT.format(now) : " "}</p>
       <p className="hidden sm:block">{now ? TIME_FORMAT.format(now) : ""}</p>

@@ -99,9 +99,7 @@ export default function Page() {
           posted as it comes together.
         </li>
       </ol>
-      <p className="mt-4">
-        I&apos;m in {OWNER.location}. By the way, you can call me Prime.
-      </p>
+      <p className="mt-4">I&apos;m in {OWNER.location}.</p>
     </PageSection>
   );
 }
