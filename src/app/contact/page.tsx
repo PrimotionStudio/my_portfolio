@@ -1,90 +1,97 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
-import { PageTitle, SectionTitle } from "@/components/Paper";
-import { OWNER, SERVICES, SOCIALS } from "@/lib/site";
+import {
+  ArrowUpRight,
+  AtSign,
+  Mail,
+  MessageCircle,
+  Phone,
+  type LucideIcon,
+} from "lucide-react";
+import { buttonClass } from "@/components/Button";
+import { PageSection, PageTitle, SectionTitle } from "@/components/Section";
+import { OWNER, PAGE_UPDATED, SERVICES, SOCIALS } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Contact" };
 
 const MAIL_LINK = `mailto:${OWNER.email}?subject=${encodeURIComponent("Project enquiry")}`;
 
+/** An icon sitting on the text baseline, sized to the surrounding words. */
+function InlineIcon({ icon: Icon }: { icon: LucideIcon }) {
+  return <Icon className="inline size-[1.25em] align-[-0.25em]" aria-hidden />;
+}
+
 export default function Page() {
   return (
-    <>
+    <PageSection updatedAt={PAGE_UPDATED.contact}>
       <PageTitle
         title="Contact"
         description="Got something in mind? Send me a quick message, no need to make it formal. Just tell me what you need."
       />
 
-      <a
-        href={MAIL_LINK}
-        className="group flex max-w-2xl items-center gap-4 rounded-xl bg-pen p-5 text-white shadow-md transition hover:bg-ink"
-      >
-        <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-white/15">
-          <Mail className="size-6" aria-hidden />
-        </span>
-        <span className="min-w-0">
-          <span className="block text-base font-medium text-white/80">
-            Email me (fastest)
-          </span>
-          <span className="block text-xl font-semibold break-all sm:text-xl">
-            {OWNER.email}
-          </span>
-        </span>
-      </a>
+      <p>
+        <a href={MAIL_LINK} className={buttonClass("primary", "h-auto py-3")}>
+          <Mail className="size-5 shrink-0" aria-hidden />
+          <span className="break-all">Email me (fastest): {OWNER.email}</span>
+        </a>
+      </p>
 
-      <ul className="mt-5 grid max-w-2xl gap-3 sm:grid-cols-2">
-        <li>
-          <a
-            href={OWNER.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-14 items-center gap-3 rounded-xl border border-rule bg-paper px-4 font-semibold text-ink transition hover:border-pen hover:text-pen"
-          >
-            <MessageCircle className="size-5 text-pen" aria-hidden />
-            Chat on WhatsApp
-          </a>
-        </li>
-        <li>
-          <a
-            href={`tel:${OWNER.phone.replaceAll(" ", "")}`}
-            className="flex min-h-14 items-center gap-3 rounded-xl border border-rule bg-paper px-4 font-semibold text-ink transition hover:border-pen hover:text-pen"
-          >
-            <Phone className="size-5 text-pen" aria-hidden />
-            {OWNER.phone}
-          </a>
-        </li>
-        {SOCIALS.map((s) => (
-          <li key={s.label}>
+      <p>
+        <InlineIcon icon={MessageCircle} /> Prefer chatting? Message me on{" "}
+        <a
+          href={OWNER.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link font-semibold"
+        >
+          WhatsApp
+        </a>
+        .
+      </p>
+      <p>
+        <InlineIcon icon={Phone} /> Or just call me on{" "}
+        <a
+          href={`tel:${OWNER.phone.replaceAll(" ", "")}`}
+          className="link font-semibold"
+        >
+          {OWNER.phone}
+        </a>
+        .
+      </p>
+      <p>
+        <InlineIcon icon={AtSign} /> You can also find me on{" "}
+        {SOCIALS.map((s, i) => (
+          <span key={s.label}>
+            {i > 0 && (i === SOCIALS.length - 1 ? " and " : ", ")}
             <a
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-rule bg-paper px-4 font-semibold text-ink transition hover:border-pen hover:text-pen"
+              className="link inline-flex items-center gap-0.5 font-semibold"
             >
               {s.label}
-              <ArrowUpRight className="size-4 text-pen" aria-hidden />
+              <ArrowUpRight className="size-4" aria-hidden />
             </a>
-          </li>
+          </span>
         ))}
-      </ul>
+        .
+      </p>
 
       <SectionTitle>Things I can help with</SectionTitle>
-      <ul className="max-w-2xl">
+      <ul className="flex max-w-3xl flex-col gap-3">
         {SERVICES.map((s) => (
-          <li key={s.key} className="flex gap-3 text-body leading-(--line)">
-            <span className="font-hand text-2xl text-pen" aria-hidden>
+          <li key={s.key} className="flex gap-3">
+            <span aria-hidden className="font-bold">
               ✓
             </span>
             <span>
-              <span className="font-semibold text-ink">{s.title}.</span>{" "}
-              <span className="text-ink-soft">{s.body}</span>
+              <strong className="font-bold">{s.title}.</strong> {s.body}
             </span>
           </li>
         ))}
       </ul>
 
       <SectionTitle>What happens after you message me</SectionTitle>
-      <ol className="max-w-2xl list-decimal pl-6 text-body leading-(--line) text-ink-soft marker:font-semibold marker:text-pen">
+      <ol className="max-w-3xl list-decimal pl-6 marker:font-bold">
         <li>You tell me what you need, in your own words.</li>
         <li>I reply with any questions and a simple plan.</li>
         <li>
@@ -92,9 +99,9 @@ export default function Page() {
           posted as it comes together.
         </li>
       </ol>
-      <p className="mt-[var(--line)] text-body leading-(--line) text-ink-soft">
+      <p className="mt-4">
         I&apos;m in {OWNER.location}. By the way, you can call me Prime.
       </p>
-    </>
+    </PageSection>
   );
 }

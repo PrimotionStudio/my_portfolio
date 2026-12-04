@@ -1,22 +1,24 @@
 import { readdirSync } from "node:fs";
 import path from "node:path";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Code2,
-  Crosshair,
-  Crown,
-  Globe,
-  Mail,
-  Terminal,
-  Video,
-  Waves,
-  Workflow,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { buttonClass } from "@/components/Button";
 import { PortraitCarousel } from "@/components/PortraitCarousel";
-import { Prose, SectionTitle } from "@/components/Paper";
-import { ABOUT_ME, OWNER, PRINCIPLES, SERVICES, SUMMARY } from "@/lib/site";
+import {
+  Article,
+  Callout,
+  Emoji,
+  PageSection,
+  SectionTitle,
+} from "@/components/Section";
+import {
+  ABOUT_ME,
+  OWNER,
+  PAGE_UPDATED,
+  PRINCIPLES,
+  SERVICES,
+  SUMMARY,
+} from "@/lib/site";
 
 const IMAGE_FILE = /\.(jpe?g|png|webp|avif)$/i;
 
@@ -29,108 +31,94 @@ function getPortraits() {
     .map((f) => `/portraits/${f}`);
 }
 
-const SERVICE_ICONS: Record<(typeof SERVICES)[number]["key"], LucideIcon> = {
-  web: Globe,
-  systems: Workflow,
-  email: Mail,
-  video: Video,
-};
+const SERVICE_EMOJI = {
+  web: { symbol: "🌐", label: "globe" },
+  systems: { symbol: "🧩", label: "puzzle piece" },
+  email: { symbol: "✉️", label: "envelope" },
+  video: { symbol: "🎥", label: "movie camera" },
+} as const satisfies Record<
+  (typeof SERVICES)[number]["key"],
+  { symbol: string; label: string }
+>;
 
-const ABOUT_ICONS: Record<(typeof ABOUT_ME)[number]["key"], LucideIcon> = {
-  chess: Crown,
-  cod: Crosshair,
-  swim: Waves,
-  terminal: Terminal,
-  linux: Code2,
-};
+const ABOUT_EMOJI = {
+  chess: { symbol: "♟️", label: "chess pawn" },
+  cod: { symbol: "🎮", label: "video game controller" },
+  swim: { symbol: "🏊", label: "swimmer" },
+  terminal: { symbol: "💻", label: "laptop" },
+  linux: { symbol: "🐧", label: "penguin" },
+} as const satisfies Record<
+  (typeof ABOUT_ME)[number]["key"],
+  { symbol: string; label: string }
+>;
 
 export default function Page() {
   return (
-    <>
+    <PageSection updatedAt={PAGE_UPDATED.home}>
       {/* ---------------------------------------------------------------- */}
       {/* Intro                                                            */}
       {/* ---------------------------------------------------------------- */}
-      <section className="flex flex-col-reverse gap-10 md:flex-row md:items-start md:justify-between">
-        <div className="max-w-xl">
-          <p className="font-hand text-3xl leading-(--line) text-pen">
-            Hi, I&apos;m
-          </p>
-          <h1 className="font-hand text-6xl leading-[calc(var(--line)*2)] font-bold text-ink sm:text-7xl">
-            {OWNER.name}
-          </h1>
-          <p className="text-xl leading-(--line) font-semibold text-ink">
-            {OWNER.role}
-          </p>
-          <p className="text-body leading-(--line) text-ink-soft">
+      <div className="flex flex-col-reverse gap-8 md:flex-row md:items-start md:justify-between">
+        <div className="flex max-w-2xl flex-col gap-4">
+          <div>
+            <p>
+              Hi, I&apos;m <Emoji symbol="👋" label="waving hand" />
+            </p>
+            <h1 className="text-4xl leading-tight font-bold sm:text-5xl">
+              {OWNER.name}
+            </h1>
+            <p className="mt-1 text-xl font-semibold">{OWNER.role}</p>
+          </div>
+          <p>
             I build websites, web apps and systems for businesses and schools. I
             can also set you up with your own private email and video meetings,
             so you stop renting them.
           </p>
-          <p className="text-body leading-(--line) text-ink-soft">
+          <p>
             My name&apos;s {OWNER.legalName}, but most people call me{" "}
-            <span className="font-semibold text-ink">{OWNER.nickname}</span>.
-            Martins is fine too, though I&apos;d love it if you went with Prime,
-            Prime Okanlawon or Mr. Okanlawon.
+            <strong className="font-bold">{OWNER.nickname}</strong>. Martins is
+            fine too, though I&apos;d love it if you went with Prime, Prime
+            Okanlawon or Mr. Okanlawon.
           </p>
-          <div className="mt-[var(--line)] flex flex-wrap gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-pen px-5 text-body font-semibold text-white shadow-sm transition hover:bg-ink"
-            >
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link href="/contact" className={buttonClass("primary")}>
               Let&apos;s work together
               <ArrowRight className="size-4" aria-hidden />
             </Link>
-            <Link
-              href="/projects"
-              className="inline-flex min-h-12 items-center gap-2 rounded-lg border-2 border-pen/30 bg-paper px-5 text-body font-semibold text-pen transition hover:border-pen"
-            >
+            <Link href="/projects" className={buttonClass("secondary")}>
               See what I&apos;ve built
             </Link>
           </div>
         </div>
-        <div className="self-center md:self-start md:pt-2">
-          <PortraitCarousel images={getPortraits()} name={OWNER.nickname} />
-        </div>
-      </section>
+        <PortraitCarousel images={getPortraits()} name={OWNER.nickname} />
+      </div>
 
       {/* ---------------------------------------------------------------- */}
       {/* Professional summary                                             */}
       {/* ---------------------------------------------------------------- */}
       <SectionTitle>What I do</SectionTitle>
-      <Prose>
-        {SUMMARY.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-      </Prose>
+      {SUMMARY.map((p) => (
+        <p key={p} className="max-w-3xl">
+          {p}
+        </p>
+      ))}
 
       {/* ---------------------------------------------------------------- */}
       {/* Simple is best                                                   */}
       {/* ---------------------------------------------------------------- */}
-      <SectionTitle>
-        My one rule:{" "}
-        <span className="marker text-ink uppercase">simple is best</span>
-      </SectionTitle>
-      <Prose>
-        <p className="text-body">
-          This goes for everything I make, from the screens people tap on to the
-          code behind them. If there&apos;s a simpler way that works, I pick it.
-          Simple stuff is easier to use, cheaper to run and a lot harder to
-          break.
-        </p>
-      </Prose>
-      <ol className="mt-[var(--line)] grid max-w-3xl gap-x-10 sm:grid-cols-2">
+      <SectionTitle>My one rule: simple is best</SectionTitle>
+      <p className="max-w-3xl">
+        This goes for everything I make, from the screens people tap on to the
+        code behind them. If there&apos;s a simpler way that works, I pick it.
+        Simple stuff is easier to use, cheaper to run and a lot harder to break.
+      </p>
+      <ol className="grid max-w-3xl gap-x-10 gap-y-4 sm:grid-cols-2">
         {PRINCIPLES.map((p, i) => (
-          <li key={p.title} className="flex gap-3 pb-[var(--line)]">
-            <span className="font-hand text-3xl leading-(--line) font-bold text-pen">
-              {i + 1}.
-            </span>
+          <li key={p.title} className="flex gap-3">
+            <span className="text-2xl leading-tight font-bold">{i + 1}.</span>
             <div>
-              <h3 className="text-body leading-(--line) font-semibold text-ink">
-                {p.title}
-              </h3>
-              <p className="text-body leading-(--line) text-ink-soft">
-                {p.body}
-              </p>
+              <h3 className="font-bold">{p.title}</h3>
+              <p>{p.body}</p>
             </div>
           </li>
         ))}
@@ -139,71 +127,44 @@ export default function Page() {
       {/* ---------------------------------------------------------------- */}
       {/* Services                                                         */}
       {/* ---------------------------------------------------------------- */}
-      <SectionTitle className="mt-[var(--line)]">How I can help</SectionTitle>
-      <ul className="grid max-w-4xl gap-5 sm:grid-cols-2">
-        {SERVICES.map((s) => {
-          const Icon = SERVICE_ICONS[s.key];
-          return (
-            <li
-              key={s.key}
-              className="rounded-xl border border-rule bg-paper/90 p-5 shadow-sm"
-            >
-              <div className="flex items-center gap-3">
-                <span className="grid size-(--line) shrink-0 place-items-center rounded-lg bg-pen-soft text-pen">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <h3 className="text-xl leading-(--line) font-semibold text-ink">
-                  {s.title}
-                </h3>
-              </div>
-              <p className="mt-2 text-body leading-(--line) text-ink-soft">
-                {s.body}
-              </p>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="mt-[var(--line)] max-w-4xl rounded-xl border-2 border-dashed border-pen/40 bg-pen-soft/60 p-5">
-        <p className="font-hand text-3xl leading-(--line) font-bold text-ink">
-          Sound like what you need?
-        </p>
-        <p className="mt-1 text-body leading-(--line) text-ink-soft">
+      <SectionTitle>How I can help</SectionTitle>
+      <div className="grid max-w-4xl gap-8 sm:grid-cols-2">
+        {SERVICES.map((s) => (
+          <Article
+            key={s.key}
+            icon={<Emoji {...SERVICE_EMOJI[s.key]} />}
+            title={s.title}
+          >
+            <p>{s.body}</p>
+          </Article>
+        ))}
+      </div>
+      <Callout className="mt-4">
+        <p className="text-xl font-bold">Sound like what you need?</p>
+        <p className="mt-1">
           Drop me a few lines about it. I&apos;ll get back to you with a simple
           plan and an honest idea of what it&apos;ll take.
         </p>
-        <Link
-          href="/contact"
-          className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-lg bg-pen px-5 font-semibold text-white transition hover:bg-ink"
-        >
+        <Link href="/contact" className={buttonClass("primary", "mt-4")}>
           Say hello
           <ArrowRight className="size-4" aria-hidden />
         </Link>
-      </div>
+      </Callout>
 
       {/* ---------------------------------------------------------------- */}
       {/* About me                                                         */}
       {/* ---------------------------------------------------------------- */}
       <SectionTitle>A bit about me</SectionTitle>
-      <Prose>
-        <p>When I&apos;m not working, this is usually what I&apos;m up to.</p>
-      </Prose>
-      <ul className="mt-[var(--line)] max-w-2xl">
-        {ABOUT_ME.map((a) => {
-          const Icon = ABOUT_ICONS[a.key];
-          return (
-            <li key={a.key} className="flex gap-3">
-              <Icon className="mt-2 size-5 shrink-0 text-pen" aria-hidden />
-              <p className="text-body leading-(--line)">
-                <span className="font-semibold text-ink">{a.title}.</span>{" "}
-                <span className="text-ink-soft">{a.body}</span>
-              </p>
-            </li>
-          );
-        })}
+      <p>When I&apos;m not working, this is usually what I&apos;m up to.</p>
+      <ul className="flex max-w-3xl flex-col gap-3">
+        {ABOUT_ME.map((a) => (
+          <li key={a.key}>
+            <Emoji {...ABOUT_EMOJI[a.key]} />{" "}
+            <strong className="font-bold">{a.title}.</strong> {a.body}
+          </li>
+        ))}
       </ul>
-      <p className="mt-[calc(var(--line)*2)] font-hand text-3xl leading-(--line) text-pen">
-        Thanks for stopping by! ~ Prime
-      </p>
-    </>
+      <p className="mt-4">Thanks for stopping by! ~ Prime</p>
+    </PageSection>
   );
 }

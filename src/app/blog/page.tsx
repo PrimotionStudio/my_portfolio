@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { PageTitle } from "@/components/Paper";
+import { buttonClass } from "@/components/Button";
+import { Article, PageSection, PageTitle } from "@/components/Section";
 import { formatDate } from "@/lib/format";
 import { excerptFrom } from "@/lib/post-schema";
 import { getPublishedPosts, parsePage } from "@/lib/posts";
@@ -14,51 +15,48 @@ export const dynamic = "force-dynamic";
 export default async function Page({ searchParams }: PageProps<"/blog">) {
   const page = parsePage((await searchParams).page);
   const { posts, totalPages } = await getPublishedPosts(page);
+  // The blog changes whenever a post goes out, so its newest post dates the page.
+  const newest = page === 1 ? posts[0]?.publishedAt : undefined;
 
   return (
-    <>
+    <PageSection updatedAt={newest ?? undefined}>
       <PageTitle
         title="Blog"
         description="Notes and things I learn along the way."
       />
 
       {posts.length === 0 ? (
-        <p className="max-w-2xl text-body text-ink-soft">
-          Nothing here yet. The first post is on its way.
-        </p>
+        <p>Nothing here yet. The first post is on its way.</p>
       ) : (
-        <ol className="max-w-2xl space-y-[var(--line)]">
+        <ol className="mt-4 flex max-w-3xl flex-col gap-10">
           {posts.map((post) => (
             <li key={post.id}>
-              <article>
-                {post.publishedAt && (
-                  <p className="text-base font-semibold tracking-wide text-pen uppercase">
+              <Article
+                headingLevel="h2"
+                title={
+                  <Link href={`/blog/${post.slug}`} className="link">
+                    {post.title}
+                  </Link>
+                }
+                subtitle={
+                  post.publishedAt && (
                     <time dateTime={post.publishedAt.toISOString()}>
                       {formatDate(post.publishedAt)}
                     </time>
-                  </p>
-                )}
-                <h2 className="font-hand text-4xl leading-[calc(var(--line)*2)] font-bold text-ink">
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="hover:text-pen hover:underline"
-                  >
-                    {post.title}
-                  </Link>
-                </h2>
-                <p className="text-body text-ink-soft">
-                  {post.excerpt || excerptFrom(post.content)}
-                </p>
+                  )
+                }
+              >
+                <p>{post.excerpt || excerptFrom(post.content)}</p>
                 <p>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1 font-semibold text-pen hover:underline"
+                    className="link inline-flex min-h-11 items-center gap-1 font-semibold"
                   >
                     Read the post
                     <ArrowRight className="size-4" aria-hidden />
                   </Link>
                 </p>
-              </article>
+              </Article>
             </li>
           ))}
         </ol>
@@ -67,12 +65,12 @@ export default async function Page({ searchParams }: PageProps<"/blog">) {
       {totalPages > 1 && (
         <nav
           aria-label="More posts"
-          className="mt-[var(--line)] flex max-w-2xl flex-wrap items-center justify-between gap-3"
+          className="mt-4 flex max-w-3xl flex-wrap items-center justify-between gap-3"
         >
           {page > 1 ? (
             <Link
               href={page === 2 ? "/blog" : `/blog?page=${page - 1}`}
-              className="inline-flex min-h-12 items-center gap-2 font-semibold text-pen"
+              className={buttonClass("secondary")}
             >
               <ArrowLeft className="size-4" aria-hidden />
               Newer posts
@@ -80,13 +78,13 @@ export default async function Page({ searchParams }: PageProps<"/blog">) {
           ) : (
             <span />
           )}
-          <span className="text-ink-soft">
+          <span>
             Page {page} of {totalPages}
           </span>
           {page < totalPages ? (
             <Link
               href={`/blog?page=${page + 1}`}
-              className="inline-flex min-h-12 items-center gap-2 font-semibold text-pen"
+              className={buttonClass("secondary")}
             >
               Older posts
               <ArrowRight className="size-4" aria-hidden />
@@ -96,6 +94,6 @@ export default async function Page({ searchParams }: PageProps<"/blog">) {
           )}
         </nav>
       )}
-    </>
+    </PageSection>
   );
 }

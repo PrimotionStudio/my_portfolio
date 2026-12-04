@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Geist } from "next/font/google";
-import { Clipboard } from "@/components/Clipboard";
+import { Recursive } from "next/font/google";
+import { SiteShell } from "@/components/SiteShell";
 import { Toasts } from "@/components/Toasts";
 import { OWNER } from "@/lib/site";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
-const caveat = Caveat({
+const recursive = Recursive({
   subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-caveat",
+  variable: "--font-recursive",
 });
 
 export const metadata: Metadata = {
@@ -24,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fffefb",
+  themeColor: "#ffffff",
   viewportFit: "cover",
 };
 
@@ -32,9 +30,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${caveat.variable}`}>
+    <html lang="en" className={recursive.variable}>
       <body className="overflow-hidden font-sans">
-        <Clipboard>{children}</Clipboard>
+        <SiteShell>{children}</SiteShell>
         <Toasts />
       </body>
     </html>

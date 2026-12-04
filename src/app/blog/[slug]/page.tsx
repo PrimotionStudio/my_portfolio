@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { PostBody } from "@/components/Markdown";
+import { PageSection } from "@/components/Section";
 import { formatDate } from "@/lib/format";
 import { excerptFrom } from "@/lib/post-schema";
 import { getPublishedPost } from "@/lib/posts";
@@ -29,30 +30,32 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
   if (!post) notFound();
 
   return (
-    <article className="max-w-2xl">
-      <p>
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-1 font-semibold text-pen hover:underline"
-        >
-          <ArrowLeft className="size-4" aria-hidden />
-          All posts
-        </Link>
-      </p>
-      {post.publishedAt && (
-        <p className="text-base font-semibold tracking-wide text-pen uppercase">
-          <time dateTime={post.publishedAt.toISOString()}>
-            {formatDate(post.publishedAt)}
-          </time>
+    <PageSection>
+      <article className="flex max-w-3xl flex-col gap-4">
+        <p>
+          <Link
+            href="/blog"
+            className="link inline-flex min-h-11 items-center gap-1 font-semibold"
+          >
+            <ArrowLeft className="size-4" aria-hidden />
+            All posts
+          </Link>
         </p>
-      )}
-      <h1 className="mb-[var(--line)] font-hand text-5xl leading-[calc(var(--line)*2)] font-bold text-ink sm:text-6xl">
-        {post.title}
-      </h1>
-      <PostBody markdown={post.content} />
-      <p className="mt-[var(--line)] font-hand text-3xl leading-(--line) text-pen">
-        ~ Prime
-      </p>
-    </article>
+        <header>
+          <h1 className="text-4xl leading-tight font-bold sm:text-5xl">
+            {post.title}
+          </h1>
+          {post.publishedAt && (
+            <small className="text-base">
+              <time dateTime={post.publishedAt.toISOString()}>
+                {formatDate(post.publishedAt)}
+              </time>
+            </small>
+          )}
+        </header>
+        <PostBody markdown={post.content} />
+        <p>~ Prime</p>
+      </article>
+    </PageSection>
   );
 }

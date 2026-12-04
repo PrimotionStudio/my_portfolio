@@ -7,7 +7,10 @@ export function Toasts() {
   return (
     <Toaster
       position="top-center"
-      toastOptions={{ className: "!text-base !font-medium" }}
+      toastOptions={{
+        className:
+          "!rounded-none !border-2 !border-foreground !text-base !font-medium !shadow-none",
+      }}
     />
   );
 }

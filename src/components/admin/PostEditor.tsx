@@ -176,7 +176,7 @@ const TOOLS: {
 /* -------------------------------------------------------------------------- */
 
 const INPUT =
-  "w-full rounded-lg border border-rule bg-paper px-4 text-body text-ink outline-none focus:border-pen focus:ring-2 focus:ring-pen/20";
+  "w-full border border-line bg-background px-4 text-body text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 /** Write, preview, save, publish and delete one post. Used for new and existing posts. */
 export function PostEditor({ post }: { post?: EditorPost }) {
@@ -273,11 +273,11 @@ export function PostEditor({ post }: { post?: EditorPost }) {
   const publicPath = `/blog/${saved.slug}`;
 
   return (
-    <div className="off-lines max-w-2xl">
+    <div className="max-w-2xl">
       <p className="mb-3">
         <Link
           href="/admin"
-          className="inline-flex min-h-10 items-center gap-1 font-semibold text-pen hover:underline"
+          className="inline-flex min-h-10 items-center gap-1 font-semibold text-primary hover:underline"
         >
           ← All posts
         </Link>
@@ -287,20 +287,20 @@ export function PostEditor({ post }: { post?: EditorPost }) {
       <div
         role="status"
         className={cn(
-          "mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-4 py-3",
+          "mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 border px-4 py-3",
           isLive
             ? "border-green-700/20 bg-green-50"
             : "border-amber-700/20 bg-amber-50",
         )}
       >
         {isNew ? (
-          <span className="font-medium text-ink">
+          <span className="font-medium text-foreground">
             New post. It stays private until you publish it.
           </span>
         ) : (
           <>
             <StatusPill status={meta.status} />
-            <span className="font-medium text-ink">
+            <span className="font-medium text-foreground">
               {isLive && meta.publishedAt
                 ? `On the blog since ${formatDate(meta.publishedAt)}.`
                 : "Only you can see this."}
@@ -310,7 +310,7 @@ export function PostEditor({ post }: { post?: EditorPost }) {
                 href={publicPath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-pen underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline"
               >
                 Open it
                 <ExternalLink className="size-4" aria-hidden />
@@ -321,8 +321,8 @@ export function PostEditor({ post }: { post?: EditorPost }) {
       </div>
 
       {backup && (
-        <div className="mb-5 rounded-lg border border-pen/30 bg-pen-soft p-4">
-          <p className="font-medium text-ink">
+        <div className="mb-5 border border-primary/30 bg-subtle p-4">
+          <p className="font-medium text-foreground">
             You have unsaved writing from{" "}
             {formatShortDateTime(new Date(backup.savedAt))}.
           </p>
@@ -362,14 +362,14 @@ export function PostEditor({ post }: { post?: EditorPost }) {
         onChange={(e) => set("title")(e.target.value)}
         placeholder="Title"
         autoCapitalize="sentences"
-        className="w-full border-b-2 border-rule bg-transparent pb-1 font-hand text-4xl leading-[calc(var(--line)*1.5)] font-bold text-ink outline-none placeholder:text-ink-soft/50 focus:border-pen sm:text-5xl"
+        className="w-full border-b-2 border-line bg-transparent pb-1 text-4xl leading-tight font-bold text-foreground outline-none placeholder:text-muted/50 focus:border-primary sm:text-5xl"
       />
 
       {/* Write / Preview */}
       <div
         role="tablist"
         aria-label="Editor mode"
-        className="mt-5 mb-3 grid grid-cols-2 gap-1 rounded-lg bg-pen-soft p-1 sm:inline-grid"
+        className="mt-5 mb-3 grid grid-cols-2 gap-1 bg-subtle p-1 sm:inline-grid"
       >
         {(
           [
@@ -384,10 +384,10 @@ export function PostEditor({ post }: { post?: EditorPost }) {
             aria-selected={tab === key}
             onClick={() => setTab(key)}
             className={cn(
-              "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 font-semibold transition",
+              "inline-flex min-h-11 items-center justify-center gap-2 px-5 font-semibold transition",
               tab === key
-                ? "bg-paper text-pen shadow-sm"
-                : "text-ink-soft hover:text-pen",
+                ? "bg-background text-primary shadow-sm"
+                : "text-muted hover:text-primary",
             )}
           >
             <Icon className="size-4" aria-hidden />
@@ -409,7 +409,7 @@ export function PostEditor({ post }: { post?: EditorPost }) {
                 // Keep the textarea's selection when the button is tapped.
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => applyTool(tool)}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border border-rule bg-paper px-3 text-sm font-semibold text-ink hover:border-pen hover:text-pen"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 border border-line bg-background px-3 text-sm font-semibold text-foreground hover:border-primary hover:text-primary"
               >
                 <tool.icon className="size-4" aria-hidden />
                 {tool.label}
@@ -426,30 +426,33 @@ export function PostEditor({ post }: { post?: EditorPost }) {
             onChange={(e) => set("content")(e.target.value)}
             placeholder="Start writing…"
             autoCapitalize="sentences"
-            className="ruled-field field-sizing-content block min-h-[55dvh] w-full resize-none rounded-lg border border-rule bg-paper px-4 pt-0 pb-[var(--line)] text-body text-ink outline-none placeholder:text-ink-soft/50 focus:border-pen"
+            className="field-sizing-content block min-h-[55dvh] w-full resize-none border border-line bg-background px-4 pt-0 pb-6 text-body text-foreground outline-none placeholder:text-muted/50 focus:border-primary"
           />
         </>
       ) : (
-        <div className="min-h-[55dvh] rounded-lg border border-dashed border-pen/40 p-4">
+        <div className="min-h-[55dvh] border border-dashed border-primary/40 p-4">
           {fields.content.trim() ? (
             <PostBody markdown={fields.content} />
           ) : (
-            <p className="text-ink-soft">Nothing to preview yet.</p>
+            <p className="text-muted">Nothing to preview yet.</p>
           )}
         </div>
       )}
 
-      <details className="mt-5 rounded-lg border border-rule bg-paper p-4">
-        <summary className="cursor-pointer font-semibold text-ink">
+      <details className="mt-5 border border-line bg-background p-4">
+        <summary className="cursor-pointer font-semibold text-foreground">
           Link and summary (optional)
         </summary>
         <div className="mt-4 space-y-4">
           <div className="space-y-2">
-            <label htmlFor="slug" className="block font-semibold text-ink">
+            <label
+              htmlFor="slug"
+              className="block font-semibold text-foreground"
+            >
               Link
             </label>
             <div className="flex items-center gap-1">
-              <span className="shrink-0 text-ink-soft">/blog/</span>
+              <span className="shrink-0 text-muted">/blog/</span>
               <input
                 id="slug"
                 value={fields.slug}
@@ -460,14 +463,17 @@ export function PostEditor({ post }: { post?: EditorPost }) {
                 className={cn(INPUT, "min-h-12")}
               />
             </div>
-            <p className="text-sm text-ink-soft">
+            <p className="text-sm text-muted">
               {isLive
                 ? "Changing this breaks links people have already shared."
                 : "Leave it empty and it's made from the title."}
             </p>
           </div>
           <div className="space-y-2">
-            <label htmlFor="excerpt" className="block font-semibold text-ink">
+            <label
+              htmlFor="excerpt"
+              className="block font-semibold text-foreground"
+            >
               Summary
             </label>
             <textarea
@@ -484,10 +490,10 @@ export function PostEditor({ post }: { post?: EditorPost }) {
       </details>
 
       {!isNew && (
-        <div className="mt-8 rounded-lg border border-red-700/20 p-4">
+        <div className="mt-8 border border-red-700/20 p-4">
           {confirmDelete ? (
             <>
-              <p className="font-semibold text-ink">
+              <p className="font-semibold text-foreground">
                 Delete &ldquo;{saved.title}&rdquo; for good? This can&apos;t be
                 undone.
               </p>
@@ -524,7 +530,7 @@ export function PostEditor({ post }: { post?: EditorPost }) {
       )}
 
       {/* Sticks above the phone tab bar so saving is always one tap away. */}
-      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 -mx-2 mt-6 flex flex-wrap items-center gap-2 rounded-t-xl border-t border-rule bg-paper/95 px-2 py-3 backdrop-blur sm:bottom-0">
+      <div className="sticky bottom-0 z-10 -mx-2 mt-6 flex flex-wrap items-center gap-2 border-t border-line bg-background/95 px-2 py-3 backdrop-blur">
         {isLive ? (
           <>
             <button
@@ -566,7 +572,7 @@ export function PostEditor({ post }: { post?: EditorPost }) {
             </button>
           </>
         )}
-        <span className="w-full text-sm text-ink-soft sm:ml-auto sm:w-auto">
+        <span className="w-full text-sm text-muted sm:ml-auto sm:w-auto">
           {dirty
             ? "Unsaved changes"
             : meta.updatedAt

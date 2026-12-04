@@ -30,6 +30,14 @@ export const NAV_ITEMS = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+/** Shown as "Last updated" at the foot of each page. Bump a date when you edit that page's content. */
+export const PAGE_UPDATED = {
+  home: "2026-12-04",
+  projects: "2026-12-04",
+  experience: "2026-12-04",
+  contact: "2026-12-04",
+} as const;
+
 export const SUMMARY = [
   "I've been building software since 2019, back when The Primotion Studio was just me and a laptop. Since then I've made websites and full systems for universities, schools, businesses and non-profits. Some are simple sites. Others handle admissions, payments, classes and a busy admin team every day.",
   "I also like owning the boring bits underneath. I set up and look after servers, and I've built private email and private video meeting setups for organisations that were tired of paying per person, every month, for tools they didn't control.",
@@ -205,6 +213,7 @@ export const EXPERIENCE = [
     org: "Kotlead Limited",
     period: "Oct 2025 – now",
     current: true,
+    logo: "/logos/kotlead.png",
     points: [
       "I lead our client projects from the first plan through to launch.",
       "I head up our offline desktop apps and our AI tools.",
@@ -235,6 +244,7 @@ export const EXPERIENCE = [
     org: "Command Science Secondary School, Akwa Ibom",
     period: "Aug 2025 – Jul 2026",
     current: false,
+    logo: "/logos/nysc.png",
     points: [
       "Assistant Exams Officer: I set exam questions and recorded the scores.",
       "Hostel master for over 100 students, making sure they were on time and doing okay.",

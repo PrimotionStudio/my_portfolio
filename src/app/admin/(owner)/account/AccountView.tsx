@@ -3,7 +3,7 @@
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
-import { PageTitle } from "@/components/Paper";
+import { PageTitle } from "@/components/Section";
 import { buttonClass } from "@/components/Button";
 import { authClient } from "@/lib/auth-client";
 
@@ -20,8 +20,9 @@ export function AccountView({ email }: { email: string }) {
     });
 
   return (
-    <div className="off-lines max-w-md">
+    <div className="max-w-md">
       <PageTitle
+        className="mb-6"
         title="Account"
         description={`Signed in with Google as ${email}. Your password and security are managed by Google.`}
       />

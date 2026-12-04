@@ -7,7 +7,7 @@ import {
   NotebookPen,
   PenLine,
 } from "lucide-react";
-import { PageTitle } from "@/components/Paper";
+import { PageTitle } from "@/components/Section";
 import { buttonClass } from "@/components/Button";
 import { StatusPill } from "@/components/admin/StatusPill";
 import { formatDate, formatShortDateTime } from "@/lib/format";
@@ -22,8 +22,9 @@ export default async function Page({ searchParams }: PageProps<"/admin">) {
   const live = total - drafts;
 
   return (
-    <div className="off-lines">
+    <div>
       <PageTitle
+        className="mb-6"
         title="My posts"
         description={
           total === 0
@@ -35,7 +36,7 @@ export default async function Page({ searchParams }: PageProps<"/admin">) {
       {query.deleted && (
         <p
           role="status"
-          className="mb-5 max-w-2xl rounded-lg border border-rule bg-pen-soft px-4 py-3 font-medium text-ink"
+          className="mb-5 max-w-2xl border border-line bg-subtle px-4 py-3 font-medium text-foreground"
         >
           Post deleted. It&apos;s gone from the blog too.
         </p>
@@ -50,10 +51,12 @@ export default async function Page({ searchParams }: PageProps<"/admin">) {
       </Link>
 
       {posts.length === 0 ? (
-        <div className="mt-8 flex max-w-2xl flex-col items-center gap-3 rounded-xl border border-dashed border-pen/40 bg-paper p-8 text-center">
-          <NotebookPen className="size-10 text-pen" aria-hidden />
-          <p className="text-body font-semibold text-ink">No posts yet</p>
-          <p className="text-ink-soft">
+        <div className="mt-8 flex max-w-2xl flex-col items-center gap-3 border border-dashed border-primary/40 bg-background p-8 text-center">
+          <NotebookPen className="size-10 text-primary" aria-hidden />
+          <p className="text-body font-semibold text-foreground">
+            No posts yet
+          </p>
+          <p className="text-muted">
             Tap &ldquo;Write a new post&rdquo;. It stays a draft until you
             choose to publish it.
           </p>
@@ -64,22 +67,22 @@ export default async function Page({ searchParams }: PageProps<"/admin">) {
             <li key={post.id}>
               <Link
                 href={`/admin/posts/${post.id}`}
-                className="flex items-center gap-3 rounded-xl border border-rule bg-paper p-4 shadow-sm transition hover:border-pen"
+                className="flex items-center gap-3 border border-line bg-background p-4 shadow-sm transition hover:border-primary"
               >
                 <span className="min-w-0 flex-1 space-y-1">
                   <span className="flex flex-wrap items-center gap-2">
                     <StatusPill status={post.status} />
-                    <span className="text-sm text-ink-soft">
+                    <span className="text-sm text-muted">
                       {post.status === "PUBLISHED" && post.publishedAt
                         ? `Published ${formatDate(post.publishedAt)}`
                         : `Edited ${formatShortDateTime(post.updatedAt)}`}
                     </span>
                   </span>
-                  <span className="block text-lg font-semibold text-ink">
+                  <span className="block text-lg font-semibold text-foreground">
                     {post.title}
                   </span>
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-pen">
+                <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
                   Edit
                   <ChevronRight className="size-5" aria-hidden />
                 </span>
@@ -105,7 +108,7 @@ export default async function Page({ searchParams }: PageProps<"/admin">) {
           ) : (
             <span />
           )}
-          <span className="text-ink-soft">
+          <span className="text-muted">
             Page {page} of {totalPages}
           </span>
           {page < totalPages ? (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { PageTitle } from "@/components/Paper";
+import { PageTitle } from "@/components/Section";
 import { buttonClass } from "@/components/Button";
 import { authClient } from "@/lib/auth-client";
 
@@ -60,8 +60,9 @@ export function LoginView({ next, error }: { next: string; error?: string }) {
     });
 
   return (
-    <div className="off-lines max-w-md">
+    <div className="max-w-md">
       <PageTitle
+        className="mb-6"
         title="Sign in"
         description="This is where Prime writes the blog. Sign in with Google to write, edit and publish posts."
       />
@@ -69,7 +70,7 @@ export function LoginView({ next, error }: { next: string; error?: string }) {
       {message && (
         <p
           role="alert"
-          className="mb-5 rounded-lg bg-red-50 px-4 py-3 font-medium text-red-800"
+          className="mb-5 bg-red-50 px-4 py-3 font-medium text-red-800"
         >
           {message}
         </p>

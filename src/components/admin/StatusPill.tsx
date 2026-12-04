@@ -17,7 +17,7 @@ export function StatusPill({ status }: { status: keyof typeof STYLES }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 text-sm leading-6 font-semibold",
+        "inline-flex items-center border px-2.5 text-sm leading-6 font-semibold",
         className,
       )}
     >
