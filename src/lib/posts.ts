@@ -53,7 +53,7 @@ export const getPublishedPost = cache(async (slug: string) =>
 export async function getAdminPosts(page: number) {
   const [posts, total, drafts] = await Promise.all([
     prisma.post.findMany({
-      orderBy: [{ updatedAt: "desc" }, { id: "asc" }],
+      orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }, { id: "asc" }],
       skip: (page - 1) * POSTS_PER_PAGE,
       take: POSTS_PER_PAGE,
       select: {
