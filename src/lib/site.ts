@@ -47,7 +47,7 @@ export const SUMMARY = [
 export const PRINCIPLES = [
   {
     title: "Fewer clicks",
-    body: "If something can be done in one step, it should NOT take three. I reduce unnecessary complexities behind my apps until only the useful ones are left.",
+    body: "If something can be done in one step, it should NOT take three. I reduce unnecessary complexities in my apps until only the useful ones are left.",
   },
   {
     title: "No guessing",
