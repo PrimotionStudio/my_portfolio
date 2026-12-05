@@ -33,7 +33,7 @@ export const NAV_ITEMS = [
 /** Shown as "Last updated" at the foot of each page. Bump a date when you edit that page's content. */
 export const PAGE_UPDATED = {
   home: "2026-12-04",
-  projects: "2026-12-04",
+  projects: "2026-12-05",
   experience: "2026-12-04",
   contact: "2026-12-04",
 } as const;
@@ -158,6 +158,14 @@ export const PROJECTS = [
     image: "/projects/vyvasfirst.png",
     url: "https://vyvasfirst.vercel.app",
     linkLabel: "Visit site",
+  },
+  {
+    title: "SIWES Logbook",
+    kind: "Final-year project · Education",
+    body: "A digital logbook for the Student Industrial Work Experience Scheme. Students fill in their daily entries, and their supervisor and lecturer can review and sign them off without any paper changing hands.",
+    image: "/projects/siwes-logbook.png",
+    url: "https://github.com/PrimotionStudio/siwes-logbook",
+    linkLabel: "See the code",
   },
   {
     title: "Laxi",
